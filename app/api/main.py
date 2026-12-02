@@ -202,11 +202,10 @@ def predict_classification(body: Features):
         proba = state["classifier"].predict_proba(df)[0]   # colonne 0 = malin, 1 = bénin
         p_malin = float(proba[0])
         label = "malin" if p_malin >= threshold else "benin"
-        return {"prediction": label, "proba_malin": round(p_malin, 4), "threshold_malin": threshold,
+        return {"label": label, "proba_malin": round(p_malin, 4), "threshold_malin": threshold,
                 "filled_with_mean": filled}
 
     out = cached("classification", body.features, compute)
-    log.debug("classification : %s", out["prediction"])
     return {**out, "model_version": MODEL_VERSION, "app_version": APP_VERSION, "pod": POD_NAME}
 
 
