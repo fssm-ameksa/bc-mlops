@@ -206,6 +206,7 @@ def predict_classification(body: Features):
                 "filled_with_mean": filled}
 
     out = cached("classification", body.features, compute)
+    log.debug("classification : %s", out["prediction"])
     return {**out, "model_version": MODEL_VERSION, "app_version": APP_VERSION, "pod": POD_NAME}
 
 
