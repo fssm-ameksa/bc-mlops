@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+.venv*/
+.pytest_cache/
+.ruff_cache/
+
+# Secrets : jamais dans Git
+.env
+k8s/01-secrets.yaml
+
+# Modèles produits localement
+*.joblib
+tests/model-config.test.yaml
